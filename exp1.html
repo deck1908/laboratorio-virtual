@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="imagenes/logo.ico" type="image/x-icon">
+<link rel="icon" href="logo.ico" type="image/x-icon">
 <title>Experimento</title>
 
 <style>
@@ -26,7 +26,6 @@ background:linear-gradient(180deg,#f7fbf9,#eef6f1);
 color:var(--texto)
 }
 
-/* NAVBAR */
 .navbar{
 width:100%;
 display:flex;
@@ -51,7 +50,6 @@ transition:.3s
 }
 .navbar a:hover{color:var(--verde-hover)}
 
-/* HERO */
 .hero{
 margin-top:90px;
 min-height:260px;
@@ -73,14 +71,12 @@ border-radius:18px;
 box-shadow:var(--sombra)
 }
 
-/* CONTENIDO */
 .content{
 max-width:1150px;
 margin:auto;
 padding:50px 22px 90px
 }
 
-/* TARJETAS */
 .grid-2{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
@@ -106,7 +102,6 @@ font-size:1.3rem
 }
 .card ul{padding-left:18px;line-height:1.7}
 
-/* SUSTANCIAS */
 #sustanciasBox ul li{
 margin-bottom:10px
 }
@@ -117,8 +112,8 @@ gap:12px;
 }
 
 .logo img{
-height:42px;       /* tamaño ideal para navbar */
-width:auto;        /* mantiene proporción */
+height:42px;      
+width:auto;       
 object-fit:contain;
 }
 
@@ -127,7 +122,6 @@ font-size:1.35rem;
 color:var(--verde);
 }
 
-/* PROCEDIMIENTO */
 h2{
 color:#2f6f4f;
 font-size:2.1rem;
@@ -152,11 +146,8 @@ transition:.3s
 transform:translateY(-5px);
 background:#ffffff
 }
-
-/* PRECAUCIONES */
 .step strong{color:#c0392b}
 
-/* FOOTER */
 footer{
 text-align:center;
 padding:25px;
@@ -173,7 +164,7 @@ box-shadow:0 -6px 20px rgba(0,0,0,.04)
 
 <nav class="navbar">
   <div class="logo">
-    <img src="imagenes/logo.png" alt="Logo Laboratorio Virtual">
+    <img src="logo.png" alt="Logo Laboratorio Virtual">
     <h1>Laboratorio Virtual</h1>
   </div>
   <ul>
@@ -1112,23 +1103,20 @@ pasos:[
 };
 
 
-// ================= LOGICA =================
 const id=new URLSearchParams(location.search).get("id")||1;
 const exp=experimentos[id];
 
 document.getElementById("titulo").textContent=exp.titulo;
 
-// FORMULA
+
 if(exp.formula){
 document.getElementById("formulaBox").innerHTML="<h3>Fórmula</h3><ul>"+exp.formula.map(i=>`<li>${i}</li>`).join("")+"</ul>";
 }else document.getElementById("formulaBox").style.display="none";
 
-// MATERIALES
 if(exp.materiales){
 document.getElementById("materialesBox").innerHTML="<h3>Materiales</h3><ul>"+exp.materiales.map(i=>`<li>${i}</li>`).join("")+"</ul>";
 }else document.getElementById("materialesBox").style.display="none";
 
-// SUSTANCIAS
 if(exp.sustancias){
 document.getElementById("sustanciasBox").innerHTML="<h3>Sustancias</h3><ul>"+exp.sustancias.map(s=>`<li><b>${s.n}:</b> ${s.d}</li>`).join("")+"</ul>";
 }else document.getElementById("sustanciasBox").style.display="none";
@@ -1138,7 +1126,6 @@ document.getElementById("pasosBox").innerHTML =
 }
 
 
-// PASOS (SOLO TEXTO)
 exp.pasos.forEach(p=>{
 document.getElementById("pasosBox").innerHTML+=`
 <div class="step">• ${p}</div>`;
